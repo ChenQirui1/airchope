@@ -1,0 +1,93 @@
+{
+  "restaurants": [
+    {
+      "id": 1,
+      "title": "The Golden Spoon",
+      "description": "Fine dining with exquisite French cuisine and an elegant atmosphere",
+      "vacancy": 12,
+      "cuisine": "French",
+      "rating": 4.8,
+      "image": "/restaurant-1.jpg",
+      "location": "Downtown",
+      "priceRange": "$$$"
+    },
+    {
+      "id": 2,
+      "title": "Sakura Garden",
+      "description": "Authentic Japanese restaurant featuring fresh sushi and traditional dishes",
+      "vacancy": 8,
+      "cuisine": "Japanese",
+      "rating": 4.6,
+      "image": "/restaurant-2.jpg",
+      "location": "Chinatown",
+      "priceRange": "$$"
+    },
+    {
+      "id": 3,
+      "title": "Mama Mia's",
+      "description": "Family-owned Italian restaurant with homemade pasta and wood-fired pizza",
+      "vacancy": 15,
+      "cuisine": "Italian",
+      "rating": 4.5,
+      "image": "/restaurant-3.jpg",
+      "location": "Little Italy",
+      "priceRange": "$$"
+    },
+    {
+      "id": 4,
+      "title": "Spice Route",
+      "description": "Modern Indian cuisine with aromatic spices and contemporary presentation",
+      "vacancy": 6,
+      "cuisine": "Indian",
+      "rating": 4.7,
+      "image": "/restaurant-4.jpg",
+      "location": "Midtown",
+      "priceRange": "$$$"
+    },
+    {
+      "id": 5,
+      "title": "Ocean Breeze",
+      "description": "Fresh seafood restaurant with ocean views and sustainable fishing practices",
+      "vacancy": 20,
+      "cuisine": "Seafood",
+      "rating": 4.4,
+      "image": "/restaurant-5.jpg",
+      "location": "Harbor District",
+      "priceRange": "$$$$"
+    },
+    {
+      "id": 6,
+      "title": "Green Garden Cafe",
+      "description": "Organic vegetarian cafe with locally sourced ingredients and healthy options",
+      "vacancy": 10,
+      "cuisine": "Vegetarian",
+      "rating": 4.3,
+      "image": "/restaurant-6.jpg",
+      "location": "Arts Quarter",
+      "priceRange": "$"
+    },
+    {
+      "id": 7,
+      "title": "BBQ Junction",
+      "description": "Southern-style barbecue with smoky meats and classic comfort food sides",
+      "vacancy": 18,
+      "cuisine": "American BBQ",
+      "rating": 4.6,
+      "image": "/restaurant-7.jpg",
+      "location": "Southside",
+      "priceRange": "$$"
+    },
+    {
+      "id": 8,
+      "title": "Cozy Cafe",
+      "description": "Charming neighborhood cafe with artisanal coffee and homemade pastries",
+      "vacancy": 5,
+      "cuisine": "Cafe",
+      "rating": 4.2,
+      "image": "/restaurant-8.jpg",
+      "location": "Westside",
+      "priceRange": "$"
+    }
+  ],
+  "bookings": []
+}

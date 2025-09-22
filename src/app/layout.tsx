@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
+import { MantineProvider, Container, Group, Title } from "@mantine/core";
+import { UserCircle } from "lucide-react";
+import "@mantine/core/styles.css";
+import "@mantine/carousel/styles.css";
 import "./globals.css";
+import App from "next/app";
+import AppHeader from "./components/ui/Header";
+import AppFooter from "./components/ui/Footer";
+// import { theme } from "../theme";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -24,10 +27,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body className={`${inter.variable} antialiased`}>
+        <MantineProvider>
+          <AppHeader />
+
+          <Container>{children}</Container>
+          <AppFooter />
+        </MantineProvider>
       </body>
     </html>
   );
