@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import SpotsSection from "./SpotsSection";
 
 const meta: Meta<typeof SpotsSection> = {

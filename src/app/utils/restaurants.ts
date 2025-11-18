@@ -14,7 +14,7 @@ export interface Restaurant {
 
 interface DatabaseData {
   restaurants: Restaurant[];
-  bookings: any[];
+  bookings: { id: number; name: string; date: string; status: string }[]; // Replaced 'any' with a specific type
 }
 
 const defaultData: DatabaseData = { restaurants: [], bookings: [] };

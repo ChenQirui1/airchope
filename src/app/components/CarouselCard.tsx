@@ -13,7 +13,7 @@ interface CarouselCardProps {
 const CarouselCard = ({
   title,
   imageUrl,
-  imageHeight = 160,
+  // imageHeight = 160,
   vacancy,
   capacity,
   href = "#",

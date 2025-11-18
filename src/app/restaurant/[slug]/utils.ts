@@ -6,7 +6,7 @@ interface RestaurantData {
   description: string;
   image?: string;
   content: string;
-  [key: string]: any;
+  [key: string]: string | number | boolean | undefined; // Replace 'any' with specific types
 }
 
 interface ContentElement {
@@ -24,7 +24,7 @@ function parseFrontMatter(fileContents: string) {
   }
 
   const [, frontMatter, content] = match;
-  const data: { [key: string]: any } = {};
+  const data: Record<string, string> = {}; // Replace 'any' with Record<string, string>
 
   frontMatter.split("\n").forEach((line) => {
     const [key, ...valueParts] = line.split(":");
@@ -32,7 +32,7 @@ function parseFrontMatter(fileContents: string) {
       const value = valueParts
         .join(":")
         .trim()
-        .replace(/^["']|["']$/g, "");
+        .replace(/^['"]|['"]$/g, "");
       data[key.trim()] = value;
     }
   });
@@ -58,7 +58,7 @@ async function getRestaurantData(slug: string): Promise<RestaurantData | null> {
       content,
       ...data,
     };
-  } catch (error) {
+  } catch {
     return null;
   }
 }

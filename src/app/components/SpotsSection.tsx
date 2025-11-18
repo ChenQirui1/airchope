@@ -3,29 +3,17 @@
 import {
   Container,
   Title,
-  Grid,
   Text,
   Group,
   Button,
   ScrollArea,
-  Box,
 } from "@mantine/core";
 import { Search, Filter } from "lucide-react";
 import SpotCard from "./SpotCard";
-import { Restaurant } from "../utils/restaurants";
-
-interface Spot {
-  id: string;
-  title: string;
-  vacancy: number;
-  capacity: number;
-  imageUrl: string;
-  href?: string;
-}
+import type { Spot } from "../page";
 
 interface SpotsViewProps {
   spots?: Spot[];
-  restaurants?: Restaurant[];
   title?: string;
   subtitle?: string;
 }
@@ -33,7 +21,7 @@ interface SpotsViewProps {
 // Sample data for demonstration
 const defaultSpots: Spot[] = [
   {
-    id: "1",
+    uuid: "1",
     title: "Maxwell Food Court",
     vacancy: 2,
     capacity: 10,
@@ -42,7 +30,7 @@ const defaultSpots: Spot[] = [
     href: "#",
   },
   {
-    id: "2",
+    uuid: "2",
     title: "Spacious Restaurant",
     vacancy: 8,
     capacity: 10,
@@ -51,7 +39,7 @@ const defaultSpots: Spot[] = [
     href: "#",
   },
   {
-    id: "3",
+    uuid: "3",
     title: "Popular Cafe",
     vacancy: 2,
     capacity: 10,
@@ -60,7 +48,7 @@ const defaultSpots: Spot[] = [
     href: "#",
   },
   {
-    id: "4",
+    uuid: "4",
     title: "Fully Booked Restaurant",
     vacancy: 0,
     capacity: 10,
@@ -69,7 +57,7 @@ const defaultSpots: Spot[] = [
     href: "#",
   },
   {
-    id: "5",
+    uuid: "5",
     title: "Fine Dining Experience",
     vacancy: 6,
     capacity: 10,
@@ -78,7 +66,7 @@ const defaultSpots: Spot[] = [
     href: "#",
   },
   {
-    id: "6",
+    uuid: "6",
     title: "Cozy Neighborhood Bistro",
     vacancy: 1,
     capacity: 8,
@@ -89,23 +77,11 @@ const defaultSpots: Spot[] = [
 ];
 
 const SpotsSection = ({
-  spots = defaultSpots,
+  // spots = defaultSpots,
   restaurants,
-  title = "Available Dining Spots",
-  subtitle = "Discover and book your perfect dining experience",
-}: SpotsViewProps) => {
-  // Convert restaurants to spots format if provided
-  const displaySpots = restaurants 
-    ? restaurants.map(restaurant => ({
-        id: restaurant.id.toString(),
-        title: restaurant.title,
-        vacancy: restaurant.vacancy,
-        capacity: restaurant.vacancy + 10, // Assume capacity is vacancy + buffer
-        imageUrl: restaurant.image || "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2550&q=80",
-        href: `/restaurant/${restaurant.title.toLowerCase().replace(/\s+/g, '-')}`,
-      }))
-    : spots;
-
+  title = "Featured Dining Spots",
+  subtitle = "Discover trending restaurants with real-time availability",
+}: SpotsViewProps & { restaurants?: Spot[] }) => {
   return (
     <Container size="xl" py="xl">
       {/* Header Section */}
@@ -131,10 +107,10 @@ const SpotsSection = ({
       {/* Scrollable Spots Row */}
       <ScrollArea type="auto" scrollbarSize={8} offsetScrollbars>
         <Group gap="sm" wrap="nowrap">
-          {displaySpots.map((spot) => (
+          {restaurants?.map((spot) => (
             <SpotCard
-              key={spot.id}
-              id={spot.id}
+              key={spot.uuid}
+              id={spot.uuid}
               title={spot.title}
               vacancy={spot.vacancy}
               capacity={spot.capacity}
@@ -146,7 +122,7 @@ const SpotsSection = ({
       </ScrollArea>
 
       {/* Empty State */}
-      {displaySpots.length === 0 && (
+      {restaurants?.length === 0 && (
         <div className="text-center py-16">
           <Text size="lg" c="dimmed">
             No dining spots available at the moment.

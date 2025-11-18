@@ -1,13 +1,16 @@
-import { Container, Title, Button, Group, Text } from "@mantine/core";
+import { Container, Title } from "@mantine/core";
 import { Check } from "lucide-react";
 import { notFound } from "next/navigation";
 import { JSONFilePreset } from "lowdb/node";
+import BookingActions from "../../components/ui/BookingActions";
 
 interface BookingPageProps {
   params: {
     slug: string;
   };
 }
+
+// TODO: add please arrive in 10 minutes
 
 export default async function BookingSummary({ params }: BookingPageProps) {
   const { slug } = await params;
@@ -44,26 +47,15 @@ export default async function BookingSummary({ params }: BookingPageProps) {
           })}
         </span>
       </div>
-      <Text size="lg" mb="xl" c="dimmed">
-        Booking Name: {booking.name}
-      </Text>
-      <Group className="w-full flex flex-col items-center gap-4 mt-10">
-        <Button
-          fullWidth
-          color="red"
-          className="py-3 text-md font-bold tracking-wide"
-        >
-          END BOOKING
-        </Button>
-        <Button
-          fullWidth
-          variant="outline"
-          color="gray"
-          className="py-3 text-md font-bold tracking-wide bg-transparent border-dark-4 text-dark-0"
-        >
-          RETURN
-        </Button>
-      </Group>
+      <div className="flex items-center w-full justify-center space-x-4 mb-6">
+        <span className="text-base text-dark-1">Name</span>
+        <span className="flex-1 border-b border-dashed border-dark-3 mx-2"></span>
+        <span className="text-base font-medium text-dark-1">
+          {booking.name}
+        </span>
+      </div>
+
+      <BookingActions bookingId={slug} />
     </Container>
   );
 }

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Container,
   Title,
@@ -11,7 +11,6 @@ import {
 } from "@mantine/core";
 import ExploreCard from "../components/ExploreCard";
 import { useRouter } from "next/navigation";
-import { JSONFilePreset } from "lowdb/node";
 
 const sampleData = [
   {
@@ -55,17 +54,20 @@ const ExplorePage = () => {
   const router = useRouter();
   const [search, setSearch] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [restaurants, setRestaurants] = useState(sampleData);
 
-  const db = JSONFilePreset("restaurants.json", {
-    spots: [] as typeof sampleData,
-  });
-  const { spots } = db.data;
+  // In a real app, you would fetch this data from an API endpoint
+  // useEffect(() => {
+  //   fetch('/api/restaurants')
+  //     .then(res => res.json())
+  //     .then(data => setRestaurants(data));
+  // }, []);
 
   const handleCardClick = (slug: string) => {
     router.push(`/restaurant/${slug}`);
   };
 
-  const filteredData = sampleData.filter((item) => {
+  const filteredData = restaurants.filter((item) => {
     const matchesSearch = item.title
       .toLowerCase()
       .includes(search.toLowerCase());
@@ -83,7 +85,7 @@ const ExplorePage = () => {
       </Title>
       <Text mt="md">Discover new places and experiences here!</Text>
 
-      <Group mt="lg" mb="md" spacing="md">
+      <Group mt="lg" mb="md">
         <TextInput
           placeholder="Search by name"
           value={search}

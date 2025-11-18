@@ -1,0 +1,56 @@
+### Get all spots (JSON)
+GET http://localhost:3000/api/spots HTTP/1.1
+Accept: application/json
+
+### Get spot by ID
+GET http://localhost:3000/api/spots/05f9ae15-b2db-415b-8d44-f3abaa9f6622
+
+### Get current booking by user_uuid
+GET http://localhost:3000/api/bookings/current
+
+### Test complete booking, PATCH
+PATCH http://localhost:3000/api/v1/bookings/ccb09536-205e-4df1-af71-2a39dca713a5
+Content-Type: application/json
+
+{
+  "status": "completed"
+}
+
+### Cancel current booking, PATCH
+PATCH http://localhost:3000/api/bookings/cancel
+Content-Type: application/json
+
+{
+  "uuid": "ccb09536-205e-4df1-af71-2a39dca713a5"
+}
+
+### Complete current booking, PATCH
+PATCH http://localhost:3000/api/bookings/complete
+Content-Type: application/json
+
+{
+  "uuid": "791a7227-0bda-44bb-bfdf-4543d4fc0204"
+}
+
+### Get booking history (by user_uuid)
+GET http://localhost:3000/api/booking?user=
+
+### Create new booking
+POST http://localhost:3000/api/bookings
+Content-Type: application/json
+
+{
+  "restaurantId": "05f9ae15-b2db-415b-8d44-f3abaa9f6622"
+}
+
+### Update booking status
+PATCH http://localhost:3000/api/booking
+Content-Type: application/json
+
+{
+  "uuid": "00000000-0000-0000-0000-000000000000",
+  "status": "completed"
+}
+
+### Get device
+GET http://localhost:3000/api/device/b825ced2-28ac-44eb-aba6-dec57982a07c

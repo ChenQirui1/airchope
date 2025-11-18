@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import SpotCarousel from "./SpotCarousel";
 
 const meta: Meta<typeof SpotCarousel> = {
@@ -91,7 +91,7 @@ export const LimitedSpots: Story = {
     subtitle: "Limited spots available - book now!",
     spots: [
       {
-        id: "1",
+        uuid: "1",
         title: "Exclusive Fine Dining",
         vacancy: 1,
         capacity: 6,
@@ -100,7 +100,7 @@ export const LimitedSpots: Story = {
         href: "#",
       },
       {
-        id: "2",
+        uuid: "2",
         title: "Rooftop Bar & Grill",
         vacancy: 0,
         capacity: 8,
@@ -109,7 +109,7 @@ export const LimitedSpots: Story = {
         href: "#",
       },
       {
-        id: "3",
+        uuid: "3",
         title: "Chef's Table Experience",
         vacancy: 2,
         capacity: 4,
@@ -118,7 +118,7 @@ export const LimitedSpots: Story = {
         href: "#",
       },
       {
-        id: "4",
+        uuid: "4",
         title: "Private Dining Room",
         vacancy: 1,
         capacity: 10,

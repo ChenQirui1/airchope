@@ -1,0 +1,27 @@
+### Test local development server
+POST http://localhost:3000/api/chope
+Content-Type: application/json
+
+{
+    "rfid": "ABCDEF12345"
+}
+
+###
+
+### Test production deployment (with bypass token)
+POST https://airchope-dz2inthui-ivans-projects-c151bfaa.vercel.app/api/chope?x-vercel-set-bypass-cookie=true&x-vercel-protection-bypass=9qlFpnBczA0M3rJTy7lzoAONunhIsKXp
+Content-Type: application/json
+
+{
+    "rfid": "ABCDEF12345"
+}
+
+###
+
+### Test production deployment (if protection is disabled)
+POST https://airchope-dz2inthui-ivans-projects-c151bfaa.vercel.app/api/chope
+Content-Type: application/json
+
+{
+    "rfid": "ABCDEF12345"
+}
